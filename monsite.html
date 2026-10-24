@@ -14,6 +14,7 @@
         /* --- CHARTE DU SITE PRINCIPAL --- */
         :root {
             --navy: #1a365d;
+            --navy-light: #2b4c7e;
             --sage: #9dd4ac;          
             --sage-hover: #86c49a;    
             --sage-light: #e3f5e8;    
@@ -27,6 +28,10 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', Roboto, sans-serif; background: var(--bg-parchemin); color: var(--ink); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+        /* --- LOGO --- */
+        .logo-container { text-align: center; margin-top: 30px; margin-bottom: 20px; }
+        .logo-container img { width: 280px; height: auto; }
 
         /* --- NAVIGATION --- */
         .book-nav { background: var(--navy); padding: 1rem 2rem; display: flex; justify-content: center; gap: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 10; }
@@ -126,16 +131,46 @@
         .modal-rh label { display: block; font-size: 0.9rem; font-weight: 600; color: #d4b478; margin-bottom: 0.3rem; margin-top: 1rem; font-family: 'Cinzel', serif; letter-spacing: 1px; }
         .modal-rh input { width: 100%; padding: 0.6rem; border: 1px solid #8a6b30; border-radius: 2px; font-size: 1rem; background: #f0e4c4; color: #2a1a0f; font-family: 'EB Garamond', serif; }
         .modal-rh input:focus { outline: 2px solid #b8935a; outline-offset: -1px; }
+        .modal-rh .search-btn { background: #b8935a; color: #221610; padding: 0.6rem 1.5rem; border: none; border-radius: 2px; font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; margin-top: 1rem; width: 100%; transition: background 0.2s; }
+        .modal-rh .search-btn:hover { background: #d4b478; }
         
-        .modal-rh .audit-question { text-align: left; margin-bottom: 0.8rem; padding: 1rem; background: #221610; border-radius: 2px; border: 1px solid #3a2818; }
-        .modal-rh .audit-question label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 1rem; color: #f0e4c4; margin: 0; font-weight: 400; font-family: 'EB Garamond', serif; letter-spacing: 0; }
-        .modal-rh .audit-question input[type="checkbox"] { margin-top: 4px; width: 18px; height: 18px; cursor: pointer; accent-color: #b8935a; }
+        .modal-rh .resultat-texte { margin-top: 1.5rem; background: #f0e4c4; padding: 1rem; border-radius: 2px; color: #2a1a0f; font-size: 0.95rem; display: none; border: 1px solid #b8935a; }
+        .modal-rh .resultat-texte h4 { font-family: 'Cinzel', serif; font-size: 1rem; margin-bottom: 0.5rem; border-bottom: 1px solid #a98b4a; padding-bottom: 0.5rem; }
+        .modal-rh .resultat-texte p { margin-bottom: 0.5rem; line-height: 1.5; }
+        .modal-rh .resultat-texte a { color: #6e1a1a; font-weight: bold; text-decoration: underline; }
+
+        /* =========================================
+           DESIGN 3 : AUDIT RH (Vif & Charte Claire)
+           ========================================= */
+        .modal-audit { background: #ffffff; border-radius: 8px; padding: 0; width: 100%; max-width: 520px; box-shadow: 0 20px 50px rgba(26, 54, 93, 0.25); position: relative; max-height: 90vh; overflow-y: auto; border: 1px solid #e2e8f0; border-top: 6px solid var(--terracotta); font-family: 'Segoe UI', Roboto, sans-serif; }
+        .modal-audit .modal-close { color: var(--navy); top: 15px; right: 20px; }
         
-        .modal-rh .audit-result { margin-top: 1.5rem; text-align: center; padding: 1.5rem; border-radius: 2px; display: none; background: #221610; border: 1px solid #b8935a; border-left: 4px solid #b8935a; }
-        .modal-rh .audit-result h4 { font-family: 'Cinzel', serif; font-size: 1.1rem; margin-bottom: 0.5rem; color: #d4b478; letter-spacing: 1px; }
-        .modal-rh .audit-result p { font-size: 0.95rem; color: #f0e4c4; margin-bottom: 0; text-align: left; }
-        .modal-rh .btn-rh { background: #b8935a; color: #221610; padding: 0.6rem 1.5rem; border: none; border-radius: 2px; font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; margin-top: 1rem; transition: background 0.2s; }
-        .modal-rh .btn-rh:hover { background: #d4b478; }
+        .audit-header { padding: 1.5rem 2rem 1rem 2rem; text-align: center; border-bottom: 1px solid #f1f5f9; }
+        .audit-header h3 { color: var(--navy); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.3rem; }
+        .audit-header p { color: var(--ink-soft); font-size: 0.9rem; }
+
+        .audit-body { padding: 1.5rem 2rem; }
+        .audit-item { margin-bottom: 1rem; padding: 0.8rem; border-radius: 6px; transition: background 0.2s; }
+        .audit-item:hover { background: #f8fafc; }
+        .audit-item label { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; font-size: 1rem; color: var(--ink); font-weight: 500; margin: 0; }
+        .audit-item input[type="checkbox"] { margin-top: 3px; width: 20px; height: 20px; cursor: pointer; accent-color: var(--navy); }
+        
+        .audit-tool-link { display: none; margin-top: 0.8rem; margin-left: 32px; padding: 0.6rem 1rem; background: var(--sage-light); border-radius: 6px; border-left: 3px solid var(--sage-hover); align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .audit-tool-link span { font-size: 0.85rem; color: var(--navy); font-weight: 600; }
+        .audit-tool-link button { background: var(--navy); color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; cursor: pointer; font-weight: 600; transition: background 0.2s; }
+        .audit-tool-link button:hover { background: var(--navy-light); }
+
+        .audit-result-v2 { margin: 0 2rem 2rem 2rem; padding: 1.5rem; border-radius: 8px; text-align: center; }
+        .audit-result-v2.tres-bien { background: #f0fdf4; border: 1px solid #bbf7d0; }
+        .audit-result-v2.moyen { background: #fffbeb; border: 1px solid #fde68a; }
+        .audit-result-v2.attention { background: #fef2f2; border: 1px solid #fecaca; }
+        
+        .audit-result-v2 h4 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .audit-result-v2.tres-bien h4 { color: #166534; }
+        .audit-result-v2.moyen h4 { color: #92400e; }
+        .audit-result-v2.attention h4 { color: #991b1b; }
+        
+        .audit-result-v2 p { font-size: 0.95rem; color: var(--ink-soft); margin-bottom: 0; }
 
         @media (max-width: 768px) {
             .page { padding: 1.5rem; width: calc(100% - 2rem); height: calc(100% - 2rem); }
@@ -150,6 +185,11 @@
     </style>
 </head>
 <body>
+
+    <!-- LOGO -->
+    <div class="logo-container">
+        <img src="logo-cs.png" alt="Logo Corinne Stenger - Conseil & Service">
+    </div>
 
     <nav class="book-nav">
         <button class="nav-tab active" onclick="turnPage('cover', this)">Accueil</button>
@@ -184,10 +224,15 @@
                 <div class="text-left">
                     <p><strong>L’expérience RH et les compétences numériques au service de votre entreprise</strong></p>
                     <p style="font-style: italic; color: var(--navy); font-size: 1.1rem; margin-bottom: 1.5rem;">Mon métier a toujours eu un point commun : travailler avec les équipes pour trouver des réponses concrètes aux réalités du terrain.</p>
-                    <p>Mon parcours s’est construit sur le terrain... (texte inchangé)</p>
+                    <p>Mon parcours s’est construit sur le terrain, au contact des équipes et des managers, dans des secteurs aussi variés que le tourisme, la santé et la logistique. J’y ai développé une approche concrète des ressources humaines : écouter, comprendre les contraintes et trouver des solutions adaptées au quotidien.</p>
+                    <p>J’ai choisi d’enrichir cette expérience par une formation en administration systèmes et réseaux, avec une conviction : <strong>les outils numériques doivent faciliter le travail, pas le compliquer.</strong></p>
+                    <p>Aujourd’hui, je mets cette double compétence au service des organisations, notamment des TPE qui ont besoin d’un appui extérieur sans disposer nécessairement de ressources dédiées en interne. Gestion RH, accompagnement des managers, prise en main des outils numériques ou amélioration des pratiques : je vous aide à clarifier vos besoins et à avancer à votre rythme.</p>
                     <p class="highlight">Mon fil conducteur : un accompagnement de proximité, des explications accessibles et des solutions qui tiennent compte de votre réalité.</p>
                 </div>
-                <div style="text-align: center; margin-top: 2rem;"><button class="btn" onclick="window.open('plaquette.jpg', '_blank')">Découvrir mon offre pour les TPE</button></div>
+                <div style="text-align: center; margin-top: 2rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                    <button class="btn" onclick="window.open('plaquette.jpg', '_blank')">Découvrir mon offre pour les TPE</button>
+                    <a href="CV-Corinne-Stenger.pdf" target="_blank" class="btn btn-outline-navy">Consulter mon CV</a>
+                </div>
             </div>
             <div class="page-footer"><p><strong>Corinne Stenger</strong> — Ressources humaines & numérique</p><p class="tagline-footer">Comprendre les besoins. Relier les compétences. Faire avancer les projets.</p></div>
         </div>
@@ -197,28 +242,42 @@
             <div class="page-content">
                 <h2>Ressources humaines : du concret avant tout</h2>
                 <div class="text-left">
-                    <p>Les RH, ce n’est pas seulement une affaire de contrats et de procédures... (texte inchangé)</p>
+                    <p>Les RH, ce n’est pas seulement une affaire de contrats et de procédures. C’est aussi savoir comment s’organiser, trouver des solutions quand une difficulté se présente et faire avancer les projets sans compliquer inutilement le quotidien.</p>
+                    <p>Après 25 ans d’expérience en ressources humaines, j’ai appris qu’il n’existe pas de solution toute faite pour chaque situation.</p>
+                    <p>Je vous accompagne en fonction de vos besoins, de votre organisation et de vos moyens, avec une approche pragmatique et des solutions pensées pour être réellement utiles.</p>
+                    <p>Que vous recherchiez un <strong>soutien ponctuel</strong> ou un accompagnement sur un projet plus important, nous définissons ensemble ce qui vous sera réellement utile.</p>
                     
-                    <p style="margin-top: 1.5rem; margin-bottom: 0.5rem;"><strong>Pour vous faire une idée, testez votre niveau de conformité RH :</strong></p>
-                    
-                    <div style="text-align: center; margin-bottom: 2rem;">
-                        <button class="btn-test" style="font-size: 0.9rem; padding: 0.6rem 1.2rem; margin-left: 0;" onclick="openAuditRH()">Ouvrir le Cabinet des Lois</button>
-                    </div>
+                    <p style="margin-top: 1.5rem; margin-bottom: 0.5rem;"><strong>Mes domaines d’intervention :</strong></p>
+                    <ul>
+                        <li><strong>Administration du personnel & contrats :</strong> organisation et structuration de la gestion administrative, gestion des contrats de travail, outils de suivi du temps et rédaction de procédures adaptées à vos pratiques.</li>
+                        <li><strong>Recrutement & formation :</strong> création d’outils de recrutement, accompagnement de l’intégration des nouveaux collaborateurs et organisation des actions de formation.</li>
+                        <li><strong>Gestion de projets RH :</strong> accompagnement de projets de leur préparation à leur mise en œuvre, qu’il s’agisse de déployer un SIRH, de faire évoluer les pratiques ou de structurer les compétences.</li>
+                        <li><strong>Relations sociales :</strong> accompagnement dans la mise en place et le fonctionnement des instances représentatives du personnel, préparation des réunions et suivi des obligations réglementaires.</li>
+                        <li><strong>Audit & conseil RH :</strong> analyse de vos pratiques, identification des points à améliorer et recherche de solutions adaptées à votre fonctionnement.</li>
+                    </ul>
 
-                    <p><strong>Ma démarche :</strong></p>
+                    <p style="margin-top: 1.5rem; margin-bottom: 0.5rem;"><strong>Ma démarche :</strong></p>
+                    <p>Chaque entreprise a ses contraintes, ses habitudes et ses priorités. Je privilégie une approche fondée sur l’écoute, l’échange et la recherche de solutions réalistes.</p>
                     <ul>
                         <li><strong>Comprendre</strong> votre organisation, vos besoins et vos difficultés.</li>
-                        <li><strong>Construire</strong> des outils et des méthodes de travail adaptés.</li>
-                        <li><strong>Accompagner</strong> la mise en place des solutions.</li>
-                        <li><strong>Faire évoluer</strong> les pratiques lorsque vos besoins changent.</li>
+                        <li><strong>Construire</strong> des outils et des méthodes de travail adaptés à votre quotidien.</li>
+                        <li><strong>Accompagner</strong> la mise en place des solutions et leur appropriation par les équipes.</li>
+                        <li><strong>Faire évoluer</strong> les pratiques lorsque votre organisation ou vos besoins changent.</li>
                     </ul>
-                    <p class="highlight">Mon objectif est de vous apporter un appui fiable et pragmatique.</p>
+
+                    <p class="highlight">Mon objectif est de vous apporter un appui fiable et pragmatique, avec des solutions que vous pourrez réellement utiliser au quotidien.</p>
+                    <p style="text-align: center; font-weight: 600; color: var(--navy); margin-top: 1.5rem;">Un besoin RH, une question, un projet à faire avancer ? Parlons-en.</p>
+                    
+                    <p style="margin-top: 1.5rem; margin-bottom: 0.5rem;"><strong>Pour vous faire une idée, testez votre niveau de conformité RH :</strong></p>
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <button class="btn-test" style="font-size: 0.9rem; padding: 0.6rem 1.2rem; margin-left: 0;" onclick="openAuditRH()">Faire le mini-audit interactif</button>
+                    </div>
                 </div>
             </div>
             <div class="page-footer"><p><strong>Corinne Stenger</strong> — Ressources humaines & numérique</p><p class="tagline-footer">Comprendre les besoins. Relier les compétences. Faire avancer les projets.</p></div>
         </div>
 
-        <!-- 4. EXPERTISE IT & OUTILS (Texte original restauré) -->
+        <!-- 4. EXPERTISE IT & OUTILS -->
         <div class="page" id="page-it">
             <div class="page-content">
                 <h2>Informatique & numérique : des outils pratiques</h2>
@@ -230,11 +289,14 @@
                     
                     <p style="margin-top: 1.5rem; margin-bottom: 0.5rem;"><strong>Quelques exemples de réalisations concrètes :</strong></p>
                     <ul>
-                        <li>
+                        <li style="margin-bottom: 0.8rem;">
                             <strong>Calculateurs d'indemnités :</strong> pour les congés payés, le licenciement ou la maladie, afin de faciliter les estimations et sécuriser les calculs.
                             <button class="btn-test" onclick="openDemoIT()">Tester la démo</button>
                         </li>
-                        <li><strong>Base documentaire interrogeable :</strong> une interface pour retrouver plus facilement les informations réglementaires (Légifrance, Code du travail).</li>
+                        <li style="margin-bottom: 0.8rem;">
+                            <strong>Base documentaire interrogeable (Cabinet des Lois) :</strong> une interface pour retrouver plus facilement les informations réglementaires (Légifrance, Code du travail).
+                            <button class="btn-test" onclick="openCabinetLois()">Tester la démo</button>
+                        </li>
                         <li><strong>Outils de suivi et de gestion interne :</strong> suivi des formations, centralisation des demandes, gestion des échéances ou journal de bord pour le suivi de vos projets.</li>
                         <li><strong>Aide au ciblage et au recensement :</strong> un outil pour identifier des profils ou des entreprises selon des critères précis (secteur, zone géographique, etc.).</li>
                     </ul>
@@ -279,7 +341,7 @@
     </div>
 
     <!-- ==========================================
-         MODALE IT : CALCULATEUR (Style Nature/Vert)
+         MODALE IT 1 : CALCULATEUR (Style Vert/Beige)
          ========================================== -->
     <div class="modal-overlay" id="demoModalIT">
         <div class="modal-it">
@@ -322,46 +384,79 @@
     </div>
 
     <!-- ==========================================
-         MODALE RH : CABINET DES LOIS (Style Cuir/Or)
+         MODALE IT 2 : CABINET DES LOIS (Style Cuir/Or)
+         ========================================== -->
+    <div class="modal-overlay" id="modalCabinet">
+        <div class="modal-rh">
+            <button class="modal-close" onclick="closeCabinetLois()">×</button>
+            <h3>Le Cabinet des Lois</h3>
+            <p class="subtitle">Recherche réglementaire</p>
+            
+            <label>Mots-clés (ex: congés payés, préavis, rupture)</label>
+            <input type="text" id="searchLoiInput" placeholder="Ex: entretien professionnel">
+            <button class="search-btn" onclick="rechercherLoi()">Rechercher dans Légifrance</button>
+
+            <div class="resultat-texte" id="resultatLoi">
+                <h4>Article L6315-1 (Code du travail)</h4>
+                <p>À l'occasion de son embauche, le salarié est informé qu'il bénéficie tous les deux ans d'un entretien professionnel...</p>
+                <p><em>(Ceci est un exemple de résultat. Le Cabinet des Lois interroge la vraie base de données).</em></p>
+                <p><a href="https://www.legifrance.gouv.fr" target="_blank">Consulter sur Légifrance →</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODALE RH : MINI-AUDIT (Design Vif & Liens Outils)
          ========================================== -->
     <div class="modal-overlay" id="auditModalRH">
-        <div class="modal-rh">
+        <div class="modal-audit">
             <button class="modal-close" onclick="closeAuditRH()">×</button>
-            <h3>Cabinet des Lois</h3>
-            <p class="subtitle">Vérification rapide de conformité</p>
-            
-            <div class="audit-question">
-                <label>
-                    <input type="checkbox" id="rh_q1" onchange="calculerAuditRH()">
-                    <span>Les entretiens professionnels (obligatoires tous les 2 ans) sont-ils organisés et tracés ?</span>
-                </label>
+            <div class="audit-header">
+                <h3>Diagnostic Conformité RH</h3>
+                <p>Faites le point sur vos pratiques en 30 secondes.</p>
             </div>
             
-            <div class="audit-question">
-                <label>
-                    <input type="checkbox" id="rh_q2" onchange="calculerAuditRH()">
-                    <span>Les contrats de travail et avenants sont-ils à jour et signés pour tous les salariés ?</span>
-                </label>
-            </div>
-            
-            <div class="audit-question">
-                <label>
-                    <input type="checkbox" id="rh_q3" onchange="calculerAuditRH()">
-                    <span>Le registre unique du personnel est-il tenu à jour ?</span>
-                </label>
+            <div class="audit-body">
+                <div class="audit-item">
+                    <label>
+                        <input type="checkbox" id="q1" onchange="majAudit()">
+                        <span>Les entretiens professionnels (tous les 2 ans) sont-ils organisés et tracés ?</span>
+                    </label>
+                    <div class="audit-tool-link" id="tool_q1">
+                        <span>💡 Besoin de retrouver les textes de loi ?</span>
+                        <button onclick="ouvrirCabinetDepuisAudit()">Ouvrir le Cabinet des Lois</button>
+                    </div>
+                </div>
+
+                <div class="audit-item">
+                    <label>
+                        <input type="checkbox" id="q2" onchange="majAudit()">
+                        <span>Le calcul des indemnités de congés payés (1/10e vs maintien) est-il maîtrisé ?</span>
+                    </label>
+                    <div class="audit-tool-link" id="tool_q2">
+                        <span>💡 Utilisez notre outil pour sécuriser vos calculs.</span>
+                        <button onclick="ouvrirCalcDepuisAudit()">Tester le Calculateur</button>
+                    </div>
+                </div>
+
+                <div class="audit-item">
+                    <label>
+                        <input type="checkbox" id="q3" onchange="majAudit()">
+                        <span>Le registre unique du personnel et les contrats sont-ils à jour ?</span>
+                    </label>
+                </div>
+
+                <div class="audit-item">
+                    <label>
+                        <input type="checkbox" id="q4" onchange="majAudit()">
+                        <span>Les affichages obligatoires et le règlement intérieur sont-ils en place ?</span>
+                    </label>
+                </div>
             </div>
 
-            <div class="audit-question">
-                <label>
-                    <input type="checkbox" id="rh_q4" onchange="calculerAuditRH()">
-                    <span>Les affichages obligatoires et le règlement intérieur (si > 50 salariés) sont-ils en place ?</span>
-                </label>
-            </div>
-
-            <div class="audit-result" id="auditScoreBox">
-                <h4 id="auditTitre"></h4>
-                <p id="auditMessage"></p>
-                <button class="btn-rh" onclick="closeAuditRH(); document.querySelectorAll('.nav-tab')[4].click();">Discuter de mes besoins</button>
+            <div class="audit-result-v2" id="auditResultV2" style="display: none;">
+                <h4 id="auditTitreV2"></h4>
+                <p id="auditMessageV2"></p>
             </div>
         </div>
     </div>
@@ -374,7 +469,7 @@
             btn.classList.add('active');
         }
 
-        // --- LOGIQUE OUTIL IT (CALCUL) ---
+        // --- LOGIQUE OUTIL IT 1 (CALCUL) ---
         function openDemoIT() {
             document.getElementById('demoModalIT').classList.add('active');
             document.getElementById('calcSalaire').value = '';
@@ -433,48 +528,85 @@
             }
         }
 
-        // --- LOGIQUE OUTIL RH (AUDIT CABINET DES LOIS) ---
+        // --- LOGIQUE OUTIL IT 2 (CABINET DES LOIS) ---
+        function openCabinetLois() {
+            document.getElementById('modalCabinet').classList.add('active');
+            document.getElementById('searchLoiInput').value = '';
+            document.getElementById('resultatLoi').style.display = 'none';
+        }
+
+        function closeCabinetLois() {
+            document.getElementById('modalCabinet').classList.remove('active');
+        }
+
+        function rechercherLoi() {
+            document.getElementById('resultatLoi').style.display = 'block';
+        }
+
+        // --- LOGIQUE OUTIL RH (AUDIT V2) ---
         function openAuditRH() {
             document.getElementById('auditModalRH').classList.add('active');
-            document.getElementById('rh_q1').checked = false;
-            document.getElementById('rh_q2').checked = false;
-            document.getElementById('rh_q3').checked = false;
-            document.getElementById('rh_q4').checked = false;
-            document.getElementById('auditScoreBox').style.display = 'none';
+            document.getElementById('q1').checked = false;
+            document.getElementById('q2').checked = false;
+            document.getElementById('q3').checked = false;
+            document.getElementById('q4').checked = false;
+            
+            document.getElementById('tool_q1').style.display = 'none';
+            document.getElementById('tool_q2').style.display = 'none';
+            document.getElementById('auditResultV2').style.display = 'none';
         }
 
         function closeAuditRH() {
             document.getElementById('auditModalRH').classList.remove('active');
         }
 
-        function calculerAuditRH() {
-            const q1 = document.getElementById('rh_q1').checked;
-            const q2 = document.getElementById('rh_q2').checked;
-            const q3 = document.getElementById('rh_q3').checked;
-            const q4 = document.getElementById('rh_q4').checked;
+        function majAudit() {
+            const q1 = document.getElementById('q1').checked;
+            const q2 = document.getElementById('q2').checked;
+            const q3 = document.getElementById('q3').checked;
+            const q4 = document.getElementById('q4').checked;
             
+            document.getElementById('tool_q1').style.display = q1 ? 'none' : 'flex';
+            document.getElementById('tool_q2').style.display = q2 ? 'none' : 'flex';
+
             let score = 0;
             if (q1) score++;
             if (q2) score++;
             if (q3) score++;
             if (q4) score++;
 
-            const box = document.getElementById('auditScoreBox');
-            const titre = document.getElementById('auditTitre');
-            const msg = document.getElementById('auditMessage');
+            const box = document.getElementById('auditResultV2');
+            const titre = document.getElementById('auditTitreV2');
+            const msg = document.getElementById('auditMessageV2');
 
+            box.className = 'audit-result-v2';
             box.style.display = 'block';
 
             if (score <= 1) {
-                titre.textContent = "Risque de non-conformité";
-                msg.textContent = "Il y a des lacunes importantes dans votre gestion RH actuelle. Il est urgent de structurer vos process pour éviter les sanctions.";
+                box.classList.add('attention');
+                titre.textContent = "Points d'attention prioritaires";
+                msg.textContent = "Certaines bases mériteraient d'être sécurisées. C'est le moment idéal pour structurer vos process et vous appuyer sur les bons outils.";
             } else if (score <= 3) {
-                titre.textContent = "Des points à améliorer";
-                msg.textContent = "Vous avez de bonnes bases, mais certains process manquent de rigueur. Un audit plus poussé permettrait de sécuriser les points sensibles.";
+                box.classList.add('moyen');
+                titre.textContent = "Marge de progression";
+                msg.textContent = "Vous avez de bonnes bases ! Quelques ajustements vous permettront de gagner en sérénité et d'automatiser certaines tâches répétitives.";
             } else {
-                titre.textContent = "Gestion RH bien structurée";
-                msg.textContent = "Votre gestion RH semble solide. Souhaitez-vous gagner du temps avec des outils numériques (SIRH, automatisations) ?";
+                box.classList.add('tres-bien');
+                titre.textContent = "Pratiques solides";
+                msg.textContent = "Votre gestion RH semble bien structurée. Vous pourriez maintenant gagner du temps en digitalisant vos suivis avec des outils numériques.";
             }
+        }
+
+        function ouvrirCabinetDepuisAudit() {
+            closeAuditRH();
+            document.querySelectorAll('.nav-tab')[3].click();
+            setTimeout(() => { openCabinetLois(); }, 300);
+        }
+
+        function ouvrirCalcDepuisAudit() {
+            closeAuditRH();
+            document.querySelectorAll('.nav-tab')[3].click();
+            setTimeout(() => { openDemoIT(); }, 300);
         }
     </script>
 
