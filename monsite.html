@@ -267,7 +267,13 @@
 
                     <p class="highlight">Mon objectif est de vous apporter un appui fiable et pragmatique, avec des solutions que vous pourrez réellement utiliser au quotidien.</p>
                     <p style="text-align: center; font-weight: 600; color: var(--navy); margin-top: 1.5rem;">Un besoin RH, une question, un projet à faire avancer ? Parlons-en.</p>
-                    
+                    <div style="background: var(--sage-light); border: 1px solid var(--sage); border-radius: 8px; padding: 1.5rem; margin: 2rem 0; text-align: center;">
+    <h3 style="font-family: 'Cinzel', serif; color: var(--navy); font-size: 1.1rem; margin-bottom: 0.5rem;">Découvrez "Le Secrétariat"</h3>
+    <p style="font-size: 0.95rem; margin-bottom: 1rem; color: var(--ink-soft);">Générez vos attestations de travail en 30 secondes, sans logiciel compliqué.</p>
+    <button class="btn" onclick="ouvrirDemo()" style="background: var(--navy); color: white;">
+        ✨ Tester l'outil (Démo interactive)
+    </button>
+</div>
                     <p style="margin-top: 1.5rem; margin-bottom: 0.5rem;"><strong>Pour vous faire une idée, testez votre niveau de conformité RH :</strong></p>
                     <div style="text-align: center; margin-bottom: 2rem;">
                         <button class="btn-test" style="font-size: 0.9rem; padding: 0.6rem 1.2rem; margin-left: 0;" onclick="openAuditRH()">Faire le mini-audit interactif</button>
@@ -468,7 +474,15 @@
             document.getElementById('page-' + pageId).classList.add('active');
             btn.classList.add('active');
         }
+function ouvrirDemo() {
+  document.getElementById('modalDemoOverlay').style.display = 'flex';
+  document.body.style.overflow = 'hidden'; // Empêche de scroller le site derrière
+}
 
+function fermerDemo() {
+  document.getElementById('modalDemoOverlay').style.display = 'none';
+  document.body.style.overflow = ''; // Réactive le scroll
+}
         // --- LOGIQUE OUTIL IT 1 (CALCUL) ---
         function openDemoIT() {
             document.getElementById('demoModalIT').classList.add('active');
@@ -609,6 +623,17 @@
             setTimeout(() => { openDemoIT(); }, 300);
         }
     </script>
-
+<!-- Modale Démo Secrétariat -->
+<div id="modalDemoOverlay" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(26,54,93,0.85); z-index:9999; justify-content:center; align-items:center; padding:20px; backdrop-filter: blur(4px);">
+  <div style="position:relative; width:100%; max-width:1050px; height:90vh; background:#fcfbf7; border-radius:12px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.5); border: 2px solid #9dd4ac;">
+    
+    <!-- Bouton Fermer -->
+    <button onclick="fermerDemo()" style="position:absolute; top:15px; right:20px; background:none; border:none; font-size:2rem; cursor:pointer; color:#1a365d; z-index:10; font-weight:bold;">&times;</button>
+    
+    <!-- L'outil de démo -->
+    <iframe src="demo-modale.html" style="width:100%; height:100%; border:none;"></iframe>
+    
+  </div>
+</div>
 </body>
 </html>
