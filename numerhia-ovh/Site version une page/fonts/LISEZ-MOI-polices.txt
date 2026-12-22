@@ -1,0 +1,22 @@
+POLICES DU SITE - A FAIRE UNE SEULE FOIS
+=======================================
+
+Le site n'appelle plus Google : les polices sont hebergees avec lui.
+
+DEJA FAIT : Carlito (texte courant) -> fichiers .woff de ce dossier.
+
+A AJOUTER dans ce dossier "fonts" (3 polices decoratives, gratuites, licence libre OFL).
+Sur https://fonts.google.com , chercher la police > "Telecharger la famille" > dezipper
+> copier le fichier indique ci-dessous dans le dossier fonts :
+
+  1. Cinzel          -> Cinzel-VariableFont_wght.ttf
+  2. EB Garamond     -> EBGaramond-VariableFont_wght.ttf
+                        EBGaramond-Italic-VariableFont_wght.ttf
+  3. Great Vibes     -> GreatVibes-Regular.ttf
+
+Si un nom de fichier est different dans le zip, renommer le fichier (ou me le dire).
+Tant que ces fichiers sont absents, le site s'affiche quand meme, avec une police serif
+standard a la place (le "SC" du pied de page et le chapeau de la page Profil sont concernes).
+
+A METTRE EN LIGNE avec index.html : dossiers/fichiers
+  index.html, favicon.png, apple-touch-icon.png, og-image.png, fonts/ (tout le dossier)

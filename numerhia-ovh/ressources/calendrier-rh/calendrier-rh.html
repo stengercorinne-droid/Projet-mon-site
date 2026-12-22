@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le calendrier RH de l’année dans votre entreprise BTP | SC Conseil RH &amp; Organisation</title>
+<meta name="description" content="Douze échéances RH à ne pas rater dans l’année, trimestre par trimestre : cochez celles qui sont déjà calées chez vous. Corinne Stenger, conseil RH & organisation.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--marine:#1e3a5f;--sauge:#5e8e76;--sauge-clair:#e6f2e9;--terra:#c86a58;--parch:#fffbf5;--ink:#2a2f36}
+*{box-sizing:border-box}
+body{margin:0;background:var(--parch);color:var(--ink);font:1.12rem/1.6 "EB Garamond",Georgia,serif}
+.top{border-top:6px solid var(--marine)}
+main{max-width:960px;margin:0 auto;padding:1.6rem 1.2rem 2rem}
+h1{font-family:Cinzel,Georgia,serif;color:var(--marine);font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.25;margin:.4rem 0 .6rem}
+.lead{max-width:680px;margin:0 0 1.2rem}
+.frise{overflow-x:auto;margin:0 0 1.6rem;border-radius:4px}
+.frise img{display:block;width:100%;min-width:640px;height:auto}
+
+.compteur{position:sticky;top:0;z-index:5;background:var(--parch);border-bottom:1px solid #e4dfd3;padding:.6rem 0;margin:0 0 1rem;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.compteur .barre{flex:1 1 180px;height:10px;background:#e9e4d8;border-radius:999px;overflow:hidden}
+.compteur .barre i{display:block;height:100%;width:0;background:var(--sauge);transition:width .25s}
+.compteur p{margin:0;font-weight:500;color:var(--marine)}
+
+.trim{margin:0 0 1.6rem}
+.trim h2{margin:0 0 .6rem;font-family:Cinzel,Georgia,serif;font-size:1.15rem;color:var(--marine)}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:.8rem}
+.it{background:#fff;border:1px solid #e4dfd3;border-left:5px solid var(--marine);border-radius:6px;padding:.8rem 1rem;display:flex;flex-direction:column}
+.t2 .it{border-left-color:var(--sauge)}.t3 .it{border-left-color:var(--terra)}.t4 .it{border-left-color:var(--marine)}
+.it.ok{background:var(--sauge-clair)}
+.mois{font-size:.9rem;color:#5b6168;margin:0}
+.it h3{margin:.1rem 0 .4rem;font-family:Cinzel,Georgia,serif;font-size:1rem;color:var(--marine);line-height:1.3}
+.it p.txt{margin:0 0 .7rem;font-size:1.02rem}
+.it label{margin-top:auto;display:flex;align-items:center;gap:.55rem;cursor:pointer;font-weight:500;color:var(--marine)}
+.it input{width:1.25rem;height:1.25rem;accent-color:var(--sauge);cursor:pointer;flex:none}
+.it input:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+
+.cta{background:var(--marine);color:#fff;border-radius:6px;padding:1.3rem 1.4rem;margin:1.4rem 0 1rem}
+.cta h2{margin:0 0 .4rem;font-family:Cinzel,Georgia,serif;font-size:1.2rem}
+.cta p{margin:.2rem 0 .8rem}
+.btn{display:inline-block;background:var(--terra);color:#fff;text-decoration:none;font-weight:500;padding:.6rem 1.4rem;border-radius:999px;margin:.2rem .5rem .2rem 0;font:inherit;font-weight:500;border:0;cursor:pointer}
+.btn.alt{background:transparent;border:2px solid #fff}
+.note{font-size:.92rem;color:#5b6168;margin:1rem 0}
+.sig{display:block;margin:1rem 0 0}
+footer{border-bottom:10px solid;border-image:linear-gradient(90deg,var(--marine) 33.3%,var(--sauge) 33.3% 66.6%,var(--terra) 66.6%) 1}
+@media print{.compteur,.cta .btn{display:none}.it{break-inside:avoid}body{font-size:1rem}}
+</style>
+</head>
+<body>
+<div class="top"></div>
+<main>
+<h1>Le calendrier RH de l’année dans votre entreprise BTP : douze échéances à ne pas rater</h1>
+<p class="lead">Parcourez l’année, trimestre par trimestre. Cochez ce qui est déjà calé chez vous : le compteur vous indique ce qu’il reste à sécuriser.</p>
+<div class="frise"><img src="images/frise.jpg" alt="Corinne Stenger accompagne un dirigeant du BTP : remise des contrats sur le chantier, suivi des dossiers au bureau, planning des formations et des absences, point en visio"></div>
+
+<div class="compteur" role="status" aria-live="polite">
+<div class="barre" aria-hidden="true"><i id="barre"></i></div>
+<p id="compte">0 échéance sur 12 déjà calée</p>
+</div>
+
+<section class="trim t1" aria-labelledby="h1t">
+<h2 id="h1t">Janvier – mars : bien démarrer l’année</h2>
+<div class="grille">
+<article class="it"><p class="mois">Janvier</p><h3>Salaires et minima à jour</h3><p class="txt">Le SMIC est revalorisé au 1er janvier, et les minima de votre convention collective du BTP évoluent aussi. Vérifiez la grille applicable, puis contrôlez les bulletins.</p><label><input type="checkbox"> C’est calé chez moi</label></article>
+<article class="it"><p class="mois">Chaque mois</p><h3>DSN et registre du personnel</h3><p class="txt">La DSN est à déposer chaque mois (le 5 ou le 15 selon l’effectif). Le registre unique du personnel doit refléter chaque entrée et chaque sortie.</p><label><input type="checkbox"> C’est calé chez moi</label></article>
+<article class="it"><p class="mois">Février – mars</p><h3>Entretiens professionnels</h3><p class="txt">Un entretien tous les 2 ans, avec un bilan récapitulatif tous les 6 ans (art. L. 6315-1). La basse saison des chantiers est le bon moment pour les planifier.</p><label><input type="checkbox"> C’est calé chez moi</label></article>
+<article class="it"><p class="mois">Fin mars</p><h3>Clôture de l’exercice de congés BTP</h3><p class="txt">Les caisses de congés payés du BTP fonctionnent du 1er avril au 31 mars. Faites le point sur les congés pris et restants avant la clôture.</p><label><input type="checkbox"> C’est calé chez moi</label></article>
+</div>
+</section>
+
+<section class="trim t2" aria-labelledby="h2t">
+<h2 id="h2t">Avril – juin : ponts, santé et départs en congés</h2>
+<div class="grille">
+<article class="it"><p class="mois">Avril – mai</p><h3>Jours fériés et ponts</h3><p class="txt">1er mai, 8 mai, Ascension, Pentecôte : anticipez l’organisation des chantiers et le traitement des jours fériés selon votre convention collective.</p><label><input type="checkbox"> C’est calé chez moi</label></article>
+<article class="it"><p class="mois">Mai</p><h3>Visites médicales à renouveler</h3><p class="txt">Recensez les échéances salarié par salarié : 5 ans au plus pour le suivi classique, 4 ans pour le suivi individuel renforcé, avec une visite intermédiaire (art. R. 4624-16 et R. 4624-28).</p><label><input type="checkbox"> C’est calé chez moi</label></article>
+<article class="it"><p class="mois">Juin</p><h3>Plan de congés d’été</h3><p class="txt">La période légale de congés court du 1er mai au 31 octobre. L’ordre des départs est communiqué un mois avant (art. D. 3141-6) et ne se modifie pas dans ce délai, sauf circonstances exceptionnelles.</p><label><input type="checkbox"> C’est calé chez moi</label></article>
+</div>
+</section>
+
+<section class="trim t3" aria-labelledby="h3t">
+<h2 id="h3t">Juillet – septembre : pic d’activité et rentrée</h2>
+<div class="grille">
+<article class="it"><p class="mois">Juillet</p><h3>Saisonniers et intérimaires</h3><p class="txt">Déclaration préalable à l’embauche avant l’arrivée, contrat écrit remis dans les 2 jours ouvrables pour un CDD (art. L. 1242-13), accueil sécurité et EPI dès le premier jour.</p><label><input type="checkbox"> C’est calé chez moi</label></article>
+<article class="it"><p class="mois">Juillet – août</p><h3>Fortes chaleurs sur les chantiers</h3><p class="txt">Les obligations de prévention liées à la chaleur se sont renforcées depuis 2025. Prévoyez eau, pauses, adaptation des horaires et information des équipes.</p><label><input type="checkbox"> C’est calé chez moi</label></article>
+<article class="it"><p class="mois">Septembre</p><h3>Formations et alternance</h3><p class="txt">Point sur les formations obligatoires (CACES, SST, habilitations) et les autorisations de conduite (art. R. 4323-56). La rentrée est aussi la période où se signent beaucoup de contrats d’alternance.</p><label><input type="checkbox"> C’est calé chez moi</label></article>
+</div>
+</section>
+
+<section class="trim t4" aria-labelledby="h4t">
+<h2 id="h4t">Octobre – décembre : sécuriser et préparer l’année suivante</h2>
+<div class="grille">
+<article class="it"><p class="mois">Octobre</p><h3>Solde des congés</h3><p class="txt">La période légale de congés se termine le 31 octobre : relancez les salariés qui n’ont pas tout posé, pour éviter les reports de dernière minute.</p><label><input type="checkbox"> C’est calé chez moi</label></article>
+<article class="it"><p class="mois">Novembre</p><h3>Document unique (DUERP)</h3><p class="txt">Il est obligatoire dès le premier salarié et à mettre à jour au moins chaque année à partir de 11 salariés (art. L. 4121-3-1). Les risques de l’hiver sont à y intégrer.</p><label><input type="checkbox"> C’est calé chez moi</label></article>
+<article class="it"><p class="mois">Novembre</p><h3>Intempéries d’hiver</h3><p class="txt">Rappelez à vos équipes la procédure de déclaration et d’indemnisation par la caisse de congés payés du BTP avant les premiers jours d’arrêt de chantier.</p><label><input type="checkbox"> C’est calé chez moi</label></article>
+<article class="it"><p class="mois">Décembre</p><h3>Planning et primes de l’année suivante</h3><p class="txt">Calendrier des jours fériés et des congés, primes de fin d’année, budget formation : décidez en décembre, ce qui évite les arbitrages en urgence en janvier.</p><label><input type="checkbox"> C’est calé chez moi</label></article>
+</div>
+</section>
+
+<section class="cta" aria-live="polite">
+<h2>Faisons le point ensemble</h2>
+<p id="bilanTxt">Un échange rapide de 15 minutes par téléphone suffit pour voir si je peux vous alléger ce suivi.</p>
+<a class="btn" href="tel:+33630249741">M’appeler</a><a class="btn alt" href="mailto:contact@numerhia.fr?subject=Calendrier%20RH%20-%20echange%20de%2015%20minutes">M’écrire</a>
+</section>
+<p class="note">Rappel général, hors situation particulière de votre entreprise : les échéances varient selon l’effectif, la convention collective applicable et le poste. Ce calendrier n’est ni un audit ni un conseil juridique.</p>
+<img class="sig" src="images/signature.png" width="420" height="140" alt="Corinne Stenger, Conseil RH &amp; Organisation, 06 30 24 97 41, numerhia.fr">
+</main>
+<footer></footer>
+<script>
+(function(){
+var items=document.querySelectorAll('.it'),total=items.length;
+var barre=document.getElementById('barre'),compte=document.getElementById('compte'),bilan=document.getElementById('bilanTxt');
+function maj(){
+ var ok=0;
+ items.forEach(function(it){var c=it.querySelector('input').checked;it.classList.toggle('ok',c);if(c)ok++;});
+ var reste=total-ok;
+ barre.style.width=(ok/total*100)+'%';
+ compte.textContent=ok+(ok>1?' échéances':' échéance')+' sur '+total+(ok>1?' déjà calées':' déjà calée');
+ var t;
+ if(ok===0){t="Un échange rapide de 15 minutes par téléphone suffit pour voir si je peux vous alléger ce suivi.";}
+ else if(reste===0){t="Votre année est bien cadrée. Si vous souhaitez gagner du temps sur le suivi au quotidien, 15 minutes au téléphone suffisent pour en parler.";}
+ else if(reste<=4){t=reste+(reste>1?" échéances restent":" échéance reste")+" à sécuriser : 15 minutes au téléphone suffisent pour voir par où commencer.";}
+ else{t=reste+" échéances restent à sécuriser : c’est justement ce que j’allège. 15 minutes au téléphone suffisent pour voir par où commencer.";}
+ bilan.textContent=t;
+}
+items.forEach(function(it){it.querySelector('input').addEventListener('change',maj);});
+maj();
+})();
+</script>
+</body>
+</html>

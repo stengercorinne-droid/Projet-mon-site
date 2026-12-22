@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questionnaire express : le suivi du personnel en santé et action sociale | SC Conseil RH &amp; Organisation</title>
+<meta name="description" content="Quatre points à vérifier en 2 minutes : contrats et remplacements, visites médicales, diplômes et habilitations, plannings week-ends et nuits. Corinne Stenger, conseil RH &amp; organisation.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--marine:#1e3a5f;--sauge:#5e8e76;--sauge-clair:#e6f2e9;--terra:#c86a58;--parch:#fffbf5;--ink:#2a2f36}
+*{box-sizing:border-box}
+body{margin:0;background:var(--parch);color:var(--ink);font:1.12rem/1.6 "EB Garamond",Georgia,serif}
+.top{border-top:6px solid var(--marine)}
+main{max-width:960px;margin:0 auto;padding:1.6rem 1.2rem 2rem}
+h1{font-family:Cinzel,Georgia,serif;color:var(--marine);font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.25;margin:.4rem 0 .6rem}
+.lead{max-width:680px;margin:0 0 1.2rem}
+.frise{overflow-x:auto;margin:0 0 1.6rem;border-radius:4px}
+.frise img{display:block;width:100%;min-width:640px;height:auto}
+.q{background:#fff;border:1px solid #e4dfd3;border-left:5px solid var(--marine);border-radius:6px;padding:1rem 1.2rem;margin:0 0 1rem}
+.q:nth-of-type(2),.q:nth-of-type(4){border-left-color:var(--sauge)}.q:nth-of-type(3){border-left-color:var(--terra)}.q:nth-of-type(5){border-left-color:var(--marine)}
+.q h2{margin:0 0 .6rem;font-family:Cinzel,Georgia,serif;font-size:1.1rem;color:var(--marine)}
+.row{display:flex;gap:.6rem;flex-wrap:wrap}
+.row button{font:inherit;font-weight:500;padding:.45rem 1.3rem;border-radius:999px;border:2px solid var(--marine);background:#fff;color:var(--marine);cursor:pointer}
+.row button:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.row button[aria-pressed=true].oui{background:var(--sauge);border-color:var(--sauge);color:#fff}
+.row button[aria-pressed=true].non{background:var(--terra);border-color:var(--terra);color:#fff}
+.rep{display:none;margin:.8rem 0 0;padding:.8rem 1rem;border-radius:4px;font-size:1.05rem}
+.rep.show{display:block}.rep b{display:block;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.2rem}
+.rep.oui{background:var(--sauge-clair)}.rep.non{background:#fbebe7}
+.cta{background:var(--marine);color:#fff;border-radius:6px;padding:1.3rem 1.4rem;margin:1.4rem 0 1rem}
+.cta h2{margin:0 0 .4rem;font-family:Cinzel,Georgia,serif;font-size:1.2rem}
+.cta p{margin:.2rem 0 .8rem}
+.btn{display:inline-block;background:var(--terra);color:#fff;text-decoration:none;font-weight:500;padding:.6rem 1.4rem;border-radius:999px;margin:.2rem .5rem .2rem 0}
+.btn.alt{background:transparent;border:2px solid #fff}
+.note{font-size:.9rem;color:#5b6168;margin:1rem 0 .4rem}
+.rgpd{font-size:.78rem;line-height:1.4;color:#6b727b;max-width:760px;margin:.4rem 0 1.2rem}
+.sig-strip{display:flex;align-items:center;gap:1rem;width:100%;margin:.6rem 0 0;padding:.8rem 1.15rem;background:#fff;border:1px solid #e4dfd3;border-radius:6px}
+.sig-badge{flex:0 0 auto;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(255,251,245,.72) 0%,rgba(255,251,245,0) 52%),radial-gradient(circle at 78% 78%,rgba(30,58,95,.24) 0%,rgba(30,58,95,0) 58%),linear-gradient(145deg,#86b89e 0%,#6ba086 55%,var(--sauge) 100%);border:2px solid var(--marine);box-shadow:inset 0 0 0 2px rgba(255,251,245,.55),0 2px 6px rgba(30,58,95,.12),2px 2px 0 rgba(200,106,88,.26);color:var(--parch);font-family:Cinzel,Georgia,serif;font-weight:700;font-size:1.05rem;letter-spacing:.05em;text-shadow:0 1px 1px rgba(30,58,95,.55);display:flex;align-items:center;justify-content:center}
+.sig-lines{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:.22rem}
+.sig-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .65rem}
+.sig-name{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:1.04rem;color:var(--marine)}
+.sig-role{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:500}
+.sig-bottom{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .5rem;font-size:.95rem;color:var(--marine)}
+.sig-tagline{font-style:italic;color:#5b6168}
+.sig-bottom a{color:var(--marine);text-decoration:none;font-weight:500}
+.sig-bottom a:hover{text-decoration:underline}
+.sig-sep{color:var(--terra)}
+footer{border-bottom:10px solid;border-image:linear-gradient(90deg,var(--marine) 33.3%,var(--sauge) 33.3% 66.6%,var(--terra) 66.6%) 1}
+</style>
+</head>
+<body>
+<div class="top"></div>
+<main>
+<h1>Le suivi du personnel en santé et action sociale : quatre points à vérifier en 2 minutes</h1>
+<p class="lead">Cochez « oui » ou « non » pour chaque point. Vous voyez le rappel de la règle ou ce que je peux mettre en place pour vous.</p>
+<div class="frise"><img src="images/frise-sante-1.jpg" alt="Une consultante RH accompagne une équipe de santé et action sociale : contrat, organisation, planning des équipes, suivi"></div>
+
+<section class="q" data-q="0" aria-labelledby="t0">
+<h2 id="t0">1. Les contrats, avenants et remplacements sont à jour</h2>
+<div class="row"><button class="oui" aria-pressed="false">Oui</button><button class="non" aria-pressed="false">Non / je ne sais pas</button></div>
+<div class="rep oui" aria-live="polite"><b>Rappel de la règle</b>Chaque contrat (CDD, remplacement d’un salarié absent, temps partiel) doit être formalisé dans les délais légaux et comporter les mentions obligatoires, tout en respectant les règles de votre convention collective ou accord applicable.</div>
+<div class="rep non" aria-live="polite"><b>Ce que je peux faire</b>Je vérifie vos modèles de contrats et avenants de remplacement, je sécurise les échéances et je mets en place un suivi clair des dossiers du personnel.</div>
+</section>
+
+<section class="q" data-q="1" aria-labelledby="t1">
+<h2 id="t1">2. Les visites médicales et suivis de santé sont à jour</h2>
+<div class="row"><button class="oui" aria-pressed="false">Oui</button><button class="non" aria-pressed="false">Non / je ne sais pas</button></div>
+<div class="rep oui" aria-live="polite"><b>Rappel de la règle</b>Tout salarié bénéficie d’un suivi individuel de son état de santé (Code du travail, art. L. 4624-1), incluant notamment la visite d’information et de prévention, les examens de reprise après arrêt ou le suivi adapté/renforcé selon le poste.</div>
+<div class="rep non" aria-live="polite"><b>Ce que je peux faire</b>Je recense les visites à planifier ou renouveler, je crée un tableau de suivi lisible et je vous aide à organiser les démarches avec le service de santé au travail.</div>
+</section>
+
+<section class="q" data-q="2" aria-labelledby="t2">
+<h2 id="t2">3. Les diplômes, habilitations et formations sont centralisés</h2>
+<div class="row"><button class="oui" aria-pressed="false">Oui</button><button class="non" aria-pressed="false">Non / je ne sais pas</button></div>
+<div class="rep oui" aria-live="polite"><b>Rappel de la règle</b>Les qualifications ou diplômes requis pour certaines fonctions, ainsi que les formations obligatoires ou de sécurité, doivent être vérifiés et suivis afin de sécuriser l’organisation des équipes.</div>
+<div class="rep non" aria-live="polite"><b>Ce que je peux faire</b>Je mets en place un registre ou tableau centralisé des diplômes, habilitations et formations pour éviter les oublis lors des recrutements ou remplacements.</div>
+</section>
+
+<section class="q" data-q="3" aria-labelledby="t3">
+<h2 id="t3">4. Les plannings (week-ends, jours fériés, nuits) et repos sont maîtrisés</h2>
+<div class="row"><button class="oui" aria-pressed="false">Oui</button><button class="non" aria-pressed="false">Non / je ne sais pas</button></div>
+<div class="rep oui" aria-live="polite"><b>Rappel de la règle</b>L’organisation des plannings sur des amplitudes larges (week-ends, jours fériés, travail de nuit ou en continu) doit respecter les durées maximales, les temps de repos et les règles conventionnelles applicables à votre structure.</div>
+<div class="rep non" aria-live="polite"><b>Ce que je peux faire</b>Je vous aide à fluidifier la construction des plannings, le suivi des absences et la gestion des remplacements pour soulager l’encadrement et les équipes.</div>
+</section>
+
+<section class="cta" aria-live="polite">
+<h2 id="bilan">Faisons le point ensemble</h2>
+<p id="bilanTxt">Un échange rapide de 15 minutes par téléphone suffit pour voir si je peux vous alléger ce suivi.</p>
+<a class="btn" href="tel:+33630249741">M’appeler</a><a class="btn alt" href="mailto:contact@numerhia.fr?subject=Echange%20de%2015%20minutes">M’écrire</a>
+</section>
+
+<p class="note">Rappel général, hors situation particulière de votre entreprise. Ce questionnaire n’est ni un audit ni un conseil juridique.</p>
+<p class="rgpd">Données personnelles : les informations échangées lors d’un contact sont utilisées uniquement par SC Conseil RH &amp; Organisation pour vous répondre et améliorer son accompagnement (conservation 3 ans maximum après le dernier contact). Droits d’accès, de rectification, d’effacement et d’opposition : contact@numerhia.fr.</p>
+
+<div class="sig-strip">
+  <div class="sig-badge" aria-hidden="true">SC</div>
+  <div class="sig-lines">
+    <div class="sig-top">
+      <span class="sig-name">Corinne Stenger</span>
+      <span class="sig-role">Conseil • RH &amp; Organisation</span>
+    </div>
+    <div class="sig-bottom">
+      <span class="sig-tagline">L’intelligence humaine au service de vos systèmes</span>
+      <span class="sig-sep" aria-hidden="true">·</span>
+      <a href="tel:+33630249741">06 30 24 97 41</a>
+      <span class="sig-sep" aria-hidden="true">·</span>
+      <a href="https://numerhia.fr" target="_blank" rel="noopener">numerhia.fr</a>
+    </div>
+  </div>
+</div>
+</main>
+<footer></footer>
+<script>
+(function(){
+var answers={};
+var txt={0:"Un échange rapide de 15 minutes par téléphone suffit pour voir si je peux vous alléger ce suivi.",1:"Un point à fiabiliser : 15 minutes au téléphone suffisent pour voir par où commencer.",2:"Deux points à fiabiliser : 15 minutes au téléphone suffisent pour voir par où commencer.",3:"Trois points à fiabiliser : c’est justement ce que j’allège. 15 minutes au téléphone suffisent pour voir par où commencer.",4:"Quatre points à fiabiliser : c’est justement ce que j’allège. 15 minutes au téléphone suffisent pour voir par où commencer."};
+document.querySelectorAll('.q').forEach(function(q){
+ var n=q.dataset.q,b=q.querySelectorAll('button'),r=q.querySelectorAll('.rep');
+ b.forEach(function(btn){btn.addEventListener('click',function(){
+  var oui=btn.classList.contains('oui');answers[n]=oui;
+  b.forEach(function(x){x.setAttribute('aria-pressed',x===btn)});
+  r[0].classList.toggle('show',oui);r[1].classList.toggle('show',!oui);
+  var non=Object.keys(answers).filter(function(k){return !answers[k]}).length;
+  document.getElementById('bilanTxt').textContent=txt[non];
+ })});
+});
+})();
+</script>
+</body>
+</html>

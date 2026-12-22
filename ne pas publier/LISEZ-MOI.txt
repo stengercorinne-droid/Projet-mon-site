@@ -1,0 +1,12 @@
+DOSSIER fonts/ — à déposer à côté d'index.html (dossier monsite/fonts)
+
+Déjà fournis ici (Carlito, licence libre SIL OFL 1.1) :
+  Carlito-Regular.ttf  Carlito-Bold.ttf  Carlito-Italic.ttf  Carlito-BoldItalic.ttf
+
+À télécharger vous-même (gratuit, licence libre SIL OFL) sur fonts.google.com :
+  1. Cinzel        -> « Download family » -> dossier static : Cinzel-SemiBold.ttf et Cinzel-Bold.ttf
+  2. EB Garamond   -> « Download family » -> dossier static : EBGaramond-Regular.ttf, EBGaramond-SemiBold.ttf, EBGaramond-Italic.ttf
+  3. Great Vibes   -> « Download family » : GreatVibes-Regular.ttf
+
+Les noms de fichiers doivent être EXACTEMENT ceux-ci (index.html les appelle ainsi).
+Tant que ces 6 fichiers manquent, le site s'affiche avec des polices de remplacement (sans appel à Google).

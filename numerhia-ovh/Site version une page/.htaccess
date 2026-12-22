@@ -1,0 +1,19 @@
+# numerhia.fr — Forcer le HTTPS + en-têtes de sécurité
+# À placer dans le dossier www d'OVHcloud, après sauvegarde de l'existant.
+# Si le site ne s'affiche plus, supprimer ce fichier.
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # À décommenter seulement quand le HTTPS fonctionne partout :
+  # Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+<FilesMatch "^\.ht">
+  Require all denied
+</FilesMatch>

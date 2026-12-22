@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>L'Ardoise - Démo</title>
+<style>
+:root{--ardoise:#2e3540;--ardoise-fonce:#232a33;--ardoise-clair:#eceef1;--craie:#ffffff;--accent:#d98e5a;--bg:#f2f3f5;--texte:#2e3540}
+*{box-sizing:border-box}
+body{font-family:Calibri,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--texte);margin:0;padding:20px;display:flex;justify-content:center;min-height:100vh}
+.card{background:var(--craie);border-radius:10px;padding:2rem;width:100%;max-width:480px;border:2px solid var(--ardoise);border-top:8px solid var(--ardoise);align-self:flex-start}
+h1{color:var(--ardoise);text-align:center;font-size:1.4rem;margin:0 0 .3rem}
+.lead{text-align:center;font-size:.95rem;margin:0 0 1.2rem}
+.lead strong{color:var(--ardoise)}
+.btn-exemple{background:var(--ardoise);color:#fff;border:0;border-radius:20px;padding:.55rem 1rem;font-weight:600;cursor:pointer;width:100%;margin-bottom:1rem}
+.btn-exemple:hover{background:var(--ardoise-fonce)}
+label{display:block;font-size:.85rem;font-weight:600;color:var(--ardoise);margin:1rem 0 .3rem}
+input{width:100%;padding:.6rem;border:1px solid #b8bec7;border-radius:6px;font-size:1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.resultats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.resultat{background:#f7f8fa;padding:1rem;border-radius:8px;text-align:center;border:1px solid #b8bec7;border-left:5px solid var(--ardoise)}
+.resultat h2{color:var(--ardoise);font-size:.75rem;text-transform:uppercase;margin:0 0 .3rem}
+.montant{font-size:1.3rem;font-weight:700;color:#2a2a2a}
+.montant.ecart{color:#b42318}
+.conclusion{margin-top:1.5rem;text-align:center;font-weight:600;padding:1rem;background:var(--ardoise-clair);color:var(--ardoise);border-radius:6px;display:none}
+.conclusion.alerte{background:#fde8e0;color:#8a2a1a}
+.note{text-align:center;font-size:.85rem;color:#666;margin-top:1rem}
+.note2{text-align:center;font-size:.8rem;color:#888;margin-top:.5rem}
+</style>
+</head>
+<body>
+<main class="card">
+<h1>L'Ardoise</h1>
+<p class="lead"><strong>Testez-le en 1 minute, sans vous inscrire</strong><br>Saisissez vos chiffres, le résultat s'affiche tout de suite.</p>
+<button class="btn-exemple" type="button" onclick="remplirExemple()">Remplir avec un exemple</button>
+<label for="baseBrute">Base brute sur le bulletin (€)</label>
+<input type="number" id="baseBrute" placeholder="Ex : 2800" oninput="calculerArdoise()">
+<div class="grid">
+<div><label for="taux">Taux attendu (%)</label><input type="number" step="0.01" id="taux" placeholder="Ex : 14,70" oninput="calculerArdoise()"></div>
+<div><label for="montantPaye">Montant payé sur le bulletin (€)</label><input type="number" id="montantPaye" placeholder="Ex : 398" oninput="calculerArdoise()"></div>
+</div>
+<div class="resultats">
+<div class="resultat"><h2>Cotisation attendue</h2><div class="montant" id="resAttendu">0,00 €</div><div style="font-size:.75rem;color:#666">Base x taux</div></div>
+<div class="resultat"><h2>Écart repéré</h2><div class="montant ecart" id="resEcart">0,00 €</div><div style="font-size:.75rem;color:#666">Payé - attendu</div></div>
+</div>
+<div class="conclusion" id="conclusionBox">Résultat : <strong id="texteConclusion"></strong></div>
+<p class="note">Démo simplifiée — montants indicatifs. L'Ardoise contrôle vos charges sociales, ligne par ligne, et vous signale les écarts avant le contrôle.</p>
+<p class="note2">Dans la version complète, l'outil fonctionne en important un export de votre système de paie : il contrôle toutes les lignes d'un coup, au lieu d'une seule ici. Les valeurs saisies ne sont ni enregistrées ni envoyées.</p>
+</main>
+<script>
+function fmt(v){return v.toFixed(2).replace('.',',')+' €';}
+function calculerArdoise(){
+  const base=parseFloat(document.getElementById('baseBrute').value)||0;
+  const taux=parseFloat(document.getElementById('taux').value.replace(',','.'))||0;
+  const paye=parseFloat(document.getElementById('montantPaye').value)||0;
+  const attendu = base * taux / 100;
+  const ecart = paye - attendu;
+  document.getElementById('resAttendu').textContent = fmt(attendu);
+  const eEl = document.getElementById('resEcart');
+  eEl.textContent = (ecart>0?'+':'') + fmt(ecart);
+  eEl.style.color = Math.abs(ecart) < 0.01 ? '#2e7d32' : '#b42318';
+  const box = document.getElementById('conclusionBox');
+  if(base>0 && taux>0 && paye>0){
+    box.style.display='block';
+    if(Math.abs(ecart) < 0.01){
+      box.classList.remove('alerte');
+      document.getElementById('texteConclusion').textContent = 'Aucun écart — cette ligne est juste.';
+    } else {
+      box.classList.add('alerte');
+      document.getElementById('texteConclusion').textContent = 'Écart de ' + fmt(Math.abs(ecart)) + ' à corriger sur cette ligne.';
+    }
+  } else { box.style.display='none'; }
+}
+function remplirExemple(){
+  document.getElementById('baseBrute').value=2800;
+  document.getElementById('taux').value=14.7;
+  document.getElementById('montantPaye').value=398;
+  calculerArdoise();
+}
+</script>
+</body>
+</html>

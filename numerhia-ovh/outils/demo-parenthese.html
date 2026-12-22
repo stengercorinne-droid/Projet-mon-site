@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>La Parenthèse - Démo</title>
+<style>
+:root{--navy:#1e3a5f;--sage:#cde8d0;--terracotta:#c86a58;--bg:#fffbf5}
+*{box-sizing:border-box}
+body{font-family:Calibri,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:#3a4a62;margin:0;padding:20px;display:flex;justify-content:center;min-height:100vh}
+.card{background:#f4f5ee;border-radius:10px;padding:2rem;width:100%;max-width:480px;border:1px solid #dfe3d0;align-self:flex-start}
+h1{color:#6b7a3d;text-align:center;font-size:1.4rem;margin:0 0 .3rem}
+.lead{text-align:center;font-size:.95rem;margin:0 0 1.2rem}
+.lead strong{color:var(--navy)}
+.btn-exemple{background:var(--sage);color:var(--navy);border:0;border-radius:20px;padding:.55rem 1rem;font-weight:600;cursor:pointer;width:100%;margin-bottom:1rem}
+.btn-exemple:hover{background:#b9dcbd}
+label{display:block;font-size:.85rem;font-weight:600;color:#565f38;margin:1rem 0 .3rem}
+input{width:100%;padding:.6rem;border:1px solid #dfe3d0;border-radius:6px;font-size:1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.resultats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.resultat{background:#fdfef9;padding:1rem;border-radius:8px;text-align:center;border:1px solid #e8ead8;border-left:4px solid #a8b090}
+.resultat h2{color:#7a8062;font-size:.75rem;text-transform:uppercase;margin:0 0 .3rem}
+.montant{font-size:1.3rem;font-weight:700;color:#2a2a2a}
+.conclusion{margin-top:1.5rem;text-align:center;font-weight:600;padding:1rem;background:#f0f3e6;border-radius:6px;display:none}
+.note{text-align:center;font-size:.85rem;color:#666;margin-top:1rem}
+.note2{text-align:center;font-size:.8rem;color:#888;margin-top:.5rem}
+</style>
+</head>
+<body>
+<main class="card">
+<h1>Calculateur d'indemnités (ICCP)</h1>
+<p class="lead"><strong>Testez-le en 1 minute, sans vous inscrire</strong><br>Saisissez vos chiffres, le résultat s'affiche tout de suite.</p>
+<button class="btn-exemple" type="button" onclick="remplirSophie()">Remplir avec le cas de Sophie</button>
+<label for="calcSalaire">Salaire brut mensuel (€)</label>
+<input type="number" id="calcSalaire" placeholder="Ex : 2500" oninput="calculerDemoIT()">
+<label for="calcBrutTotal">Salaire brut total sur la période (€)</label>
+<input type="number" id="calcBrutTotal" placeholder="Ex : 30000" oninput="calculerDemoIT()">
+<div class="grid">
+<div><label for="calcJoursAcquis">Jours acquis</label><input type="number" id="calcJoursAcquis" placeholder="Ex : 25" oninput="calculerDemoIT()"></div>
+<div><label for="calcJoursAPayer">Jours à payer</label><input type="number" id="calcJoursAPayer" placeholder="Ex : 10" oninput="calculerDemoIT()"></div>
+</div>
+<div class="resultats">
+<div class="resultat"><h2>Règle du 1/10e</h2><div class="montant" id="res10e">0,00 €</div></div>
+<div class="resultat"><h2>Maintien de salaire</h2><div class="montant" id="resMaintien">0,00 €</div></div>
+</div>
+<div class="conclusion" id="conclusionBox">Méthode la plus favorable : <strong id="methodeGagnante"></strong></div>
+<p class="note">Démo simplifiée — montants indicatifs.</p>
+<p class="note2">La Parenthèse sécurise vos calculs du quotidien (ICCP, RTT, 13e mois, IFM, maladie). Les valeurs saisies ne sont ni enregistrées ni envoyées.</p>
+</main>
+<script>
+function fmt(v){return v.toFixed(2).replace('.',',')+' €';}
+function calculerDemoIT(){
+  const s=parseFloat(document.getElementById('calcSalaire').value)||0;
+  const bt=parseFloat(document.getElementById('calcBrutTotal').value)||0;
+  const ja=parseFloat(document.getElementById('calcJoursAcquis').value)||0;
+  const jp=parseFloat(document.getElementById('calcJoursAPayer').value)||0;
+  const v10=(bt>0&&ja>0)?(bt/10)/ja*jp:0;
+  const vm=(s>0)?(s/26)*jp:0;
+  document.getElementById('res10e').textContent=fmt(v10);
+  document.getElementById('resMaintien').textContent=fmt(vm);
+  if(v10>0&&vm>0){document.getElementById('conclusionBox').style.display='block';document.getElementById('methodeGagnante').textContent=v10>vm?'1/10e':(vm>v10?'Maintien':'Équivalent');}
+  else{document.getElementById('conclusionBox').style.display='none';}
+}
+function remplirSophie(){
+  document.getElementById('calcSalaire').value=2500;
+  document.getElementById('calcBrutTotal').value=30000;
+  document.getElementById('calcJoursAcquis').value=25;
+  document.getElementById('calcJoursAPayer').value=10;
+  calculerDemoIT();
+}
+</script>
+</body>
+</html>

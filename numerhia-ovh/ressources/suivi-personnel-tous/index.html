@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questionnaire express : le suivi du personnel dans votre entreprise | SC Conseil RH &amp; Organisation</title>
+<meta name="description" content="Quatre points à vérifier en 2 minutes : contrats, visites médicales, formations obligatoires, planning des absences. Corinne Stenger, conseil RH & organisation.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--marine:#1e3a5f;--sauge:#5e8e76;--sauge-clair:#e6f2e9;--terra:#c86a58;--parch:#fffbf5;--ink:#2a2f36}
+*{box-sizing:border-box}
+body{margin:0;background:var(--parch);color:var(--ink);font:1.12rem/1.6 "EB Garamond",Georgia,serif}
+.top{border-top:6px solid var(--marine)}
+main{max-width:960px;margin:0 auto;padding:1.6rem 1.2rem 2rem}
+h1{font-family:Cinzel,Georgia,serif;color:var(--marine);font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.25;margin:.4rem 0 .6rem}
+.lead{max-width:680px;margin:0 0 1.2rem}
+.frise{overflow-x:auto;margin:0 0 1.6rem;border-radius:4px}
+.frise img{display:block;width:100%;min-width:640px;height:auto}
+.q{background:#fff;border:1px solid #e4dfd3;border-left:5px solid var(--marine);border-radius:6px;padding:1rem 1.2rem;margin:0 0 1rem}
+.q:nth-of-type(2),.q:nth-of-type(4){border-left-color:var(--sauge)}.q:nth-of-type(3){border-left-color:var(--terra)}.q:nth-of-type(5){border-left-color:var(--marine)}
+.q h2{margin:0 0 .6rem;font-family:Cinzel,Georgia,serif;font-size:1.1rem;color:var(--marine)}
+.row{display:flex;gap:.6rem;flex-wrap:wrap}
+.row button{font:inherit;font-weight:500;padding:.45rem 1.3rem;border-radius:999px;border:2px solid var(--marine);background:#fff;color:var(--marine);cursor:pointer}
+.row button:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.row button[aria-pressed=true].oui{background:var(--sauge);border-color:var(--sauge);color:#fff}
+.row button[aria-pressed=true].non{background:var(--terra);border-color:var(--terra);color:#fff}
+.rep{display:none;margin:.8rem 0 0;padding:.8rem 1rem;border-radius:4px;font-size:1.05rem}
+.rep.show{display:block}.rep b{display:block;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.2rem}
+.rep.oui{background:var(--sauge-clair)}.rep.non{background:#fbebe7}
+.cta{background:var(--marine);color:#fff;border-radius:6px;padding:1.3rem 1.4rem;margin:1.4rem 0 1rem}
+.cta h2{margin:0 0 .4rem;font-family:Cinzel,Georgia,serif;font-size:1.2rem}
+.cta p{margin:.2rem 0 .8rem}
+.btn{display:inline-block;background:var(--terra);color:#fff;text-decoration:none;font-weight:500;padding:.6rem 1.4rem;border-radius:999px;margin:.2rem .5rem .2rem 0}
+.btn.alt{background:transparent;border:2px solid #fff}
+.note{font-size:.92rem;color:#5b6168;margin:1rem 0}
+.sig{display:block;margin:1rem 0 0}
+footer{border-bottom:10px solid;border-image:linear-gradient(90deg,var(--marine) 33.3%,var(--sauge) 33.3% 66.6%,var(--terra) 66.6%) 1}
+</style>
+</head>
+<body>
+<div class="top"></div>
+<main>
+<h1>Le suivi du personnel dans votre entreprise : quatre points à vérifier en 2 minutes</h1>
+<p class="lead">Cochez « oui » ou « non » pour chaque point. Vous voyez le rappel de la règle ou ce que je peux mettre en place pour vous.</p>
+<div class="frise"><img src="images/frise-universelle.jpg" alt="Corinne Stenger accompagne des dirigeants de petites entreprises : remise d’un contrat, planning d’équipe, suivi des formations, tableau de suivi des salariés sur ordinateur"></div>
+
+<section class="q" data-q="0" aria-labelledby="t0">
+<h2 id="t0">1. Les contrats de mes salariés sont à jour</h2>
+<div class="row"><button class="oui" aria-pressed="false">Oui</button><button class="non" aria-pressed="false">Non / je ne sais pas</button></div>
+<div class="rep oui" aria-live="polite"><b>Rappel de la règle</b>Un CDD doit être écrit et signé, avec les mentions obligatoires (Code du travail, art. L. 1242-12), et transmis au salarié au plus tard dans les 2 jours ouvrables suivant l’embauche (art. L. 1242-13). Pour un CDI à temps complet, la loi n’impose pas toujours un contrat écrit, mais l’employeur doit remettre au salarié un document écrit reprenant les informations essentielles de la relation de travail (art. L. 1221-5-1) ; certaines conventions collectives exigent aussi l’écrit.</div>
+<div class="rep non" aria-live="polite"><b>Ce que je peux faire</b>Je contrôle les dossiers un par un (contrat signé, remis, mentions, avenants), je prépare des modèles clairs et un tableau de suivi des contrats et de leurs échéances (fins de CDD, périodes d’essai).</div>
+</section>
+
+<section class="q" data-q="1" aria-labelledby="t1">
+<h2 id="t1">2. Les visites médicales de mes salariés sont à jour</h2>
+<div class="row"><button class="oui" aria-pressed="false">Oui</button><button class="non" aria-pressed="false">Non / je ne sais pas</button></div>
+<div class="rep oui" aria-live="polite"><b>Rappel de la règle</b>Tout salarié bénéficie d’un suivi individuel de son état de santé (Code du travail, art. L. 4624-1 et R. 4624-10 et suivants). Selon le poste : visite d’information et de prévention dans les 3 mois après l’embauche, renouvelée au plus tous les 5 ans, ou suivi individuel renforcé avec examen d’aptitude avant l’affectation (art. R. 4624-22 et suivants), notamment pour les postes à risques.</div>
+<div class="rep non" aria-live="polite"><b>Ce que je peux faire</b>Je recense les échéances salarié par salarié, je prépare un tableau de suivi avec rappels et je vous aide à reprendre contact avec le service de santé au travail.</div>
+</section>
+
+<section class="q" data-q="2" aria-labelledby="t2">
+<h2 id="t2">3. Les formations obligatoires sont à jour</h2>
+<div class="row"><button class="oui" aria-pressed="false">Oui</button><button class="non" aria-pressed="false">Non / je ne sais pas</button></div>
+<div class="rep oui" aria-live="polite"><b>Rappel de la règle</b>L’employeur doit former ses salariés à la sécurité, en particulier à l’embauche et lors d’un changement de poste (art. L. 4141-1 et L. 4141-2). Selon l’activité, d’autres formations ou habilitations s’imposent : conduite de chariots ou d’engins (art. R. 4323-55 et R. 4323-56), habilitation électrique, secourisme, hygiène alimentaire, transport de personnes… Elles dépendent du poste et de la convention applicable.</div>
+<div class="rep non" aria-live="polite"><b>Ce que je peux faire</b>Je dresse la liste des formations par salarié et par poste (habilitations, recyclages), je repère les échéances et je prépare les autorisations ou attestations à valider.</div>
+</section>
+
+<section class="q" data-q="3" aria-labelledby="t3">
+<h2 id="t3">4. Mon planning des absences et des congés est à jour</h2>
+<div class="row"><button class="oui" aria-pressed="false">Oui</button><button class="non" aria-pressed="false">Non / je ne sais pas</button></div>
+<div class="rep oui" aria-live="polite"><b>Rappel de la règle</b>À défaut d’accord, l’employeur fixe la période et l’ordre des départs en congés, et ne peut pas les modifier moins d’un mois avant le départ, sauf circonstances exceptionnelles (art. L. 3141-16). L’ordre des départs est communiqué à chaque salarié un mois avant (art. D. 3141-6). Certains secteurs ont des règles propres (caisse de congés payés, convention collective) : à vérifier selon votre activité.</div>
+<div class="rep non" aria-live="polite"><b>Ce que je peux faire</b>Je mets en place un planning partagé simple (congés, arrêts, formations) et une règle claire pour communiquer l’ordre des départs.</div>
+</section>
+
+<section class="cta" aria-live="polite">
+<h2 id="bilan">Faisons le point ensemble</h2>
+<p id="bilanTxt">Un échange rapide de 15 minutes par téléphone suffit pour voir si je peux vous alléger ce suivi.</p>
+<a class="btn" href="tel:+33630249741">M’appeler</a><a class="btn alt" href="mailto:contact@numerhia.fr?subject=Echange%20de%2015%20minutes">M’écrire</a>
+</section>
+<p class="note">Rappel général, hors situation particulière de votre entreprise. Ce questionnaire n’est ni un audit ni un conseil juridique.</p>
+<img class="sig" src="images/signature.png" width="420" height="140" alt="Corinne Stenger, Conseil RH &amp; Organisation, 06 30 24 97 41, numerhia.fr">
+</main>
+<footer></footer>
+<script>
+(function(){
+var answers={};
+var txt={0:"Un échange rapide de 15 minutes par téléphone suffit pour voir si je peux vous alléger ce suivi.",1:"Un point à fiabiliser : 15 minutes au téléphone suffisent pour voir par où commencer.",2:"Deux points à fiabiliser : 15 minutes au téléphone suffisent pour voir par où commencer.",3:"Trois points à fiabiliser : c’est justement ce que j’allège. 15 minutes au téléphone suffisent pour voir par où commencer.",4:"Quatre points à fiabiliser : c’est justement ce que j’allège. 15 minutes au téléphone suffisent pour voir par où commencer."};
+document.querySelectorAll('.q').forEach(function(q){
+ var n=q.dataset.q,b=q.querySelectorAll('button'),r=q.querySelectorAll('.rep');
+ b.forEach(function(btn){btn.addEventListener('click',function(){
+  var oui=btn.classList.contains('oui');answers[n]=oui;
+  b.forEach(function(x){x.setAttribute('aria-pressed',x===btn)});
+  r[0].classList.toggle('show',oui);r[1].classList.toggle('show',!oui);
+  var non=Object.keys(answers).filter(function(k){return !answers[k]}).length;
+  document.getElementById('bilanTxt').textContent=txt[non];
+ })});
+});
+})();
+</script>
+</body>
+</html>

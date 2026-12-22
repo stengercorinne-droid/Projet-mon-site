@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Le Cabinet des Lois - Démo</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:'EB Garamond',Georgia,serif;background:#fffbf5;color:#2a1a0f;margin:0;padding:20px;display:flex;justify-content:center;min-height:100vh}
+.card{background:#2e1f14;border-radius:4px;padding:2rem;width:100%;max-width:480px;border:1px solid #b8935a;color:#f0e4c4;align-self:flex-start}
+h1{font-family:Cinzel,serif;color:#d4b478;text-align:center;font-size:1.4rem;margin:0 0 .5rem}
+.lead{text-align:center;font-size:.95rem;margin:0 0 1.2rem;color:#f0e4c4}
+.lead strong{color:#d4b478}
+.btn-exemple{background:#cde8d0;color:#1e3a5f;border:0;border-radius:20px;padding:.55rem 1rem;font-weight:700;cursor:pointer;width:100%;margin-bottom:1rem;font-family:inherit}
+label{color:#d4b478;font-size:.9rem;display:block;margin-top:1rem}
+input{width:100%;padding:.6rem;background:#f0e4c4;color:#2a1a0f;border:1px solid #b8935a;font-size:1rem;font-family:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+.chip{background:transparent;color:#f0e4c4;border:1px solid #b8935a;border-radius:20px;padding:.35rem .8rem;cursor:pointer;font-family:inherit;font-size:.9rem}
+.chip:hover,.chip.actif{background:#b8935a;color:#221610}
+.btn{ background:#b8935a;color:#221610;padding:.6rem;border:0;width:100%;font-weight:bold;margin-top:1rem;cursor:pointer;font-family:inherit;font-size:1rem}
+.result{margin-top:1.5rem;background:#f0e4c4;padding:1rem;color:#2a1a0f;display:none}
+.result h2{margin-top:0;font-size:1.1rem}
+.result h3{margin:.8rem 0 .3rem;font-size:1rem}
+.note{font-size:.8rem;margin-top:.5rem;font-style:italic}
+</style>
+</head>
+<body>
+<main class="card">
+<h1>Le Cabinet des Lois</h1>
+<p class="lead"><strong>Testez-le en 1 minute, sans vous inscrire</strong><br>Saisissez votre mot-clé, voyez le texte applicable.</p>
+<p class="note" style="color:#f0e4c4;font-size:.9rem">Dans cette démo, le nombre de mots-clés a volontairement été limité à 4. Dans la version complète, la recherche porte sur l'ensemble des textes disponibles.</p>
+<label for="searchLoiInput">Mots-clés — choisissez-en un :</label>
+<div class="chips">
+<button class="chip" type="button" onclick="choisirMotCle(this,'entretien professionnel')">Entretien professionnel</button>
+<button class="chip" type="button" onclick="choisirMotCle(this,'congés payés')">Congés payés</button>
+<button class="chip" type="button" onclick="choisirMotCle(this,'rupture conventionnelle')">Rupture conventionnelle</button>
+<button class="chip" type="button" onclick="choisirMotCle(this,'heures supplémentaires')">Heures supplémentaires</button>
+</div>
+<input type="text" id="searchLoiInput" placeholder="Ex : entretien professionnel" style="margin-top:.7rem">
+<button class="btn" type="button" onclick="rechercherLoi()">Voir le résultat</button>
+<div class="result" id="resultatLoi">
+<h2 id="resultatTitre">Exemple de résultat</h2>
+<div id="resultatTexte"></div>
+<p class="note">Exemple de résultat. Dans la version complète, la recherche porte sur l'ensemble des textes disponibles.</p>
+</div>
+<p class="note" style="color:#d4b478">Le Cabinet des Lois aide à retrouver les textes applicables à une question RH pour préparer vos décisions.</p>
+</main>
+<script>
+const RESULTATS = {
+'entretien professionnel': {titre: 'Entretien professionnel — Article L6315-1', texte: '<p>À l\'occasion de son embauche, le salarié est informé qu\'il bénéficie tous les deux ans d\'un entretien professionnel avec son employeur consacré à ses perspectives d\'évolution professionnelle.</p>'},
+'congés payés': {titre: 'Congés payés — Article L3141-3', texte: '<p>Le salarié a droit à un congé de deux jours et demi ouvrables par mois de travail effectif chez le même employeur, soit 30 jours ouvrables pour une année complète.</p>'},
+'rupture conventionnelle': {titre: 'Rupture conventionnelle — Article L1237-11', texte: '<p>L\'employeur et le salarié peuvent convenir en commun des conditions de la rupture du contrat de travail à durée indéterminée. La rupture conventionnelle ouvre droit à une indemnité spécifique et aux allocations chômage.</p>'},
+'heures supplémentaires': {titre: 'Heures supplémentaires — Article L3121-28', texte: '<p>Toute heure accomplie au-delà de la durée légale hebdomadaire ou de la durée considérée comme équivalente est une heure supplémentaire qui ouvre droit à une majoration salariale ou, le cas échéant, à un repos compensateur équivalent.</p>'}
+};
+function choisirMotCle(btn, mot){
+  document.querySelectorAll('.chip').forEach(b=>b.classList.remove('actif'));
+  btn.classList.add('actif');
+  document.getElementById('searchLoiInput').value = mot;
+  rechercherLoi();
+}
+function rechercherLoi(){
+  const saisie = document.getElementById('searchLoiInput').value.trim().toLowerCase();
+  const cle = Object.keys(RESULTATS).find(k => saisie.includes(k) || k.includes(saisie));
+  const box = document.getElementById('resultatLoi');
+  box.style.display = 'block';
+  if (cle) {
+    document.getElementById('resultatTitre').textContent = RESULTATS[cle].titre;
+    document.getElementById('resultatTexte').innerHTML = RESULTATS[cle].texte;
+  } else {
+    document.getElementById('resultatTitre').textContent = 'Hors démo limitée';
+    document.getElementById('resultatTexte').innerHTML = '<p>Ce mot-clé n\'est pas dans la démo limitée. Essayez : entretien professionnel, congés payés, rupture conventionnelle ou heures supplémentaires.</p>';
+  }
+}
+</script>
+</body>
+</html>

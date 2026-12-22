@@ -1,0 +1,55 @@
+SITE numerhia.fr — VERSION UNE PAGE PAR SECTION
+================================================
+
+CONTENU DE L'ARCHIVE
+  index.html                  Accueil            (https://numerhia.fr/)
+  profil/index.html           Profil             (https://numerhia.fr/profil/)
+  expertise-rh/index.html     Expertise RH       (https://numerhia.fr/expertise-rh/)
+  offre/index.html            Mon offre          (https://numerhia.fr/offre/)
+  outils-numeriques/index.html  Outils numériques (https://numerhia.fr/outils-numeriques/)
+  contact/index.html          Contact            (https://numerhia.fr/contact/)
+  assets/css/site.css         feuille de style commune (une seule pour tout le site)
+  assets/js/                  scripts : common (toutes les pages), config (adresse du
+                              script Google), parcours, expertise, outils, contact
+  assets/img/                 toutes les images, extraites de l'ancien fichier
+  sitemap.xml, robots.txt     référencement (à comparer avec ceux déjà en ligne)
+  htaccess-a-ajouter.txt      compression, cache et en-têtes de sécurité (facultatif)
+
+MISE EN LIGNE (OVH, gestionnaire de fichiers ou FTP)
+  1. Sauvegardez d'abord l'ancien index.html sur votre PC (ne le laissez pas sur le serveur).
+  2. Déposez à la racine du site le contenu de l'archive, en conservant les dossiers.
+     Le nouvel index.html remplace l'ancien. Ne téléversez pas LISEZ-MOI.txt ni
+     htaccess-a-ajouter.txt.
+  3. Ne touchez pas à ce qui existe déjà et que ce site utilise :
+       fonts/ (polices)  outils/ (démos)  favicon.png  apple-touch-icon.png  og-image.png
+       mentions-legales.html  politique-confidentialite.html
+  4. Videz le cache du navigateur (Ctrl+F5) et testez chaque page, puis :
+       - un essai de démo (La Parenthèse) : la fenêtre doit afficher la démo ;
+       - le mini-diagnostic RH (page Expertise RH) : « Parler de mes résultats »
+         doit ouvrir la page Contact avec le message pré-rempli ;
+       - l'envoi du formulaire de contact ;
+       - la demande d'accès aux démos (voir plus bas).
+
+CE QUI A CHANGÉ
+  - Une adresse par section ; chaque page a son titre, sa description, son <h1>,
+    son adresse canonique et ses balises de partage (Open Graph).
+  - Les onglets sont de vrais liens. Les anciens liens de type numerhia.fr/#offre
+    sont redirigés automatiquement vers /offre/.
+  - Aspect : identique à l'ancien site (comparé écran pour écran).
+  - Accueil : 2,6 Mo -> 10 Ko. Les images sont des fichiers WebP en cache ; le logo
+    du bas (1,3 Mo, affiché à 112 px) est ramené à 20 Ko.
+  - Texte modifié : la FAQ dit « dans la page Mon offre » (lien) au lieu de « onglet ».
+  - Titre et description de l'accueil raccourcis (Google coupe vers 60 et 160 caractères).
+  - Ajout d'un lien « Aller au contenu » (accessibilité clavier).
+  - Démos : quand l'essai gratuit est épuisé, le visiteur saisit son e-mail et la demande
+    vous arrive comme un message de contact (nom « Demande d'accès démo », outil indiqué
+    dans le message). Un lien mailto et un bouton « Copier » restent en secours.
+    À TESTER après la mise en ligne : envoyez-vous une demande et vérifiez la réception.
+
+À SAVOIR
+  - Quand vous modifiez site.css ou un .js, changez le numéro ?v=20261128 dans les pages
+    (rechercher/remplacer) pour que les visiteurs reçoivent la nouvelle version.
+  - L'adresse du script Google n'est plus qu'à un endroit : assets/js/config.js
+  - robots.txt demande aux moteurs de ne pas indexer /outils/ (les démos, à données
+    fictives). Retirez cette ligne si vous voulez qu'elles soient référencées.
+  - Après mise en ligne, déclarez le sitemap dans Google Search Console.

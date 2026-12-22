@@ -1,0 +1,33 @@
+DURCISSEMENT DU SCRIPT GOOGLE APPS SCRIPT (à coller dans votre script existant)
+=============================================================================
+Le site envoie maintenant un paramètre « website » : c'est le champ piège du formulaire.
+Un visiteur normal le laisse vide ; un robot le remplit.
+
+1) Ajoutez ces deux fonctions en haut de votre script :
+
+function neutraliser(v) {
+  v = String(v == null ? '' : v).slice(0, 2000);          // longueur limitée
+  return /^[=+\-@]/.test(v) ? "'" + v : v;                 // empêche l'interprétation en formule dans Google Sheets
+}
+
+function trop_rapide(cle, delaiMs) {                        // une même clé ne peut pas revenir plus vite que delaiMs
+  var cache = CacheService.getScriptCache();
+  if (cache.get(cle)) return true;
+  cache.put(cle, '1', Math.ceil(delaiMs / 1000));
+  return false;
+}
+
+2) Au début de votre doPost(e), avant tout traitement :
+
+  var p = e.parameter || {};
+  if (p.website) return ContentService.createTextOutput('OK');      // robot : on répond OK sans rien enregistrer
+  if (p.password && trop_rapide('pwd', 3000)) return ContentService.createTextOutput('TROP_VITE'); // 1 essai de code / 3 s
+
+3) Avant d'écrire dans la feuille ou d'envoyer l'e-mail, passez chaque valeur dans neutraliser() :
+  nom = neutraliser(p.nom); email = neutraliser(p.email); entreprise = neutraliser(p.entreprise); message = neutraliser(p.message);
+
+4) Le mot de passe reste uniquement dans le script (jamais dans la page). Pensez à purger la feuille des journaux
+   chaque année : la politique de confidentialité annonce 12 mois maximum pour les journaux de démo.
+
+5) Republiez : Déployer > Gérer les déploiements > Modifier > Nouvelle version.
+Remarque : le compteur de 3 essais de la page n'est qu'un confort ; la vraie limite de tentatives de code est celle du point 2.

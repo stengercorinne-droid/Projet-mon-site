@@ -1,0 +1,16 @@
+﻿node_modules/
+dist/
+build/
+.next/
+.venv/
+venv/
+__pycache__/
+.DS_Store
+*.log
+.env
+_legacy/
+*.backup*
+*.old*
+*.iso
+*.pptx
+*.webp
